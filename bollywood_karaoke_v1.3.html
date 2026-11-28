@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bollywood Karaoke Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Pacifico&family=Poppins:wght@400;600;700;800&family=Hind:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd23f;--saffron:#ff8c1a;--pink:#ff2e93;--violet:#8a2be2;--teal:#00e0c6;--ink:#fff7ee;--fade:.55}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#12001a;font-family:Poppins,Hind,sans-serif;color:var(--ink)}
+/* ===== animated background ===== */
+#bg{position:fixed;inset:0;overflow:hidden}
+#grad{position:absolute;inset:-20%;background:
+  radial-gradient(circle at 20% 25%,var(--c1) 0,transparent 38%),
+  radial-gradient(circle at 80% 20%,var(--c2) 0,transparent 35%),
+  radial-gradient(circle at 75% 80%,var(--c3) 0,transparent 40%),
+  radial-gradient(circle at 15% 85%,var(--c4) 0,transparent 35%),
+  linear-gradient(135deg,var(--d1),var(--d2) 45%,var(--d3));transition:background 1s;
+  filter:saturate(1.3);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:rotate(0) scale(1)}50%{transform:rotate(8deg) scale(1.12) translate(2%,-2%)}100%{transform:rotate(-6deg) scale(1.05) translate(-2%,2%)}}
+.beam{position:absolute;bottom:-10%;width:22vw;height:140vh;transform-origin:50% 100%;
+  background:linear-gradient(to top,var(--be1),transparent 75%);
+  clip-path:polygon(42% 100%,58% 100%,100% 0,0 0);mix-blend-mode:screen;filter:blur(6px)}
+.beam.b1{left:5%;animation:sweep 9s ease-in-out infinite alternate}
+.beam.b2{left:39%;animation:sweep 11s ease-in-out infinite alternate-reverse;background:linear-gradient(to top,var(--be2),transparent 75%)}
+.beam.b3{right:5%;animation:sweep 10s ease-in-out infinite alternate;background:linear-gradient(to top,rgba(80,230,255,.3),transparent 75%)}
+@keyframes sweep{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.mandala{position:absolute;opacity:.55;mix-blend-mode:screen}
+#m1{width:95vmin;height:95vmin;left:50%;top:50%;margin:-47.5vmin;animation:spin 90s linear infinite}
+#m2{width:46vmin;height:46vmin;left:-12vmin;top:-12vmin;animation:spin 60s linear infinite reverse;opacity:.45}
+#m3{width:52vmin;height:52vmin;right:-14vmin;bottom:-14vmin;animation:spin 70s linear infinite;opacity:.45}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toran{position:absolute;top:0;left:0;width:100%;height:9vmin;pointer-events:none}
+#fx{position:absolute;inset:0}
+#veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,0,20,calc(var(--fade)*.75)) 0,rgba(10,0,20,calc(var(--fade)*1.1)) 70%);transition:background .8s}
+body.intro #veil{--fade:0}
+/* ===== header / intro ===== */
+#brand{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:5;transition:all 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#brand .hi{font-family:'Yatra One',Hind,serif;font-size:10vmin;line-height:1.15;
+  background:linear-gradient(180deg,#fff3b0,#ffd23f 35%,#ff8c1a 65%,#ff2e93);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .4vmin 0 #5a0040) drop-shadow(0 0 3vmin rgba(255,140,26,.6));animation:pulse 3s ease-in-out infinite}
+#brand .en{font-family:Pacifico,cursive;font-size:6.5vmin;color:#fff;margin-top:.5vmin;
+  text-shadow:0 0 1vmin var(--h3),0 0 3vmin var(--h3),0 0 6vmin var(--c3)}
+#brand .song{font:600 2.6vmin Poppins,Hind;letter-spacing:.4vmin;color:#ffe6c2;margin-top:2.5vmin;opacity:.9;min-height:1em}
+#brand .hint{font:500 1.8vmin Poppins;color:#ffd9ef;opacity:.7;margin-top:3vmin}
+@keyframes pulse{50%{filter:drop-shadow(0 .4vmin 0 #5a0040) drop-shadow(0 0 5vmin rgba(255,200,60,.9))}}
+body:not(.intro) #brand{top:2.6vmin;transform:translate(-50%,0) scale(.36);transform-origin:50% 0}
+body:not(.intro) #brand .hint{display:none}
+/* ===== lyrics ===== */
+#lyrics{position:fixed;left:4vw;right:4vw;top:15vh;bottom:7vh;overflow:hidden;z-index:4;opacity:0;transition:opacity .8s;
+  -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
+body:not(.intro) #lyrics{opacity:1}
+#track{position:absolute;left:0;right:0;top:0;transition:transform .75s cubic-bezier(.22,.8,.3,1)}
+.line{font-family:Poppins,Hind,'Noto Sans Devanagari','Nirmala UI',sans-serif;font-weight:700;font-size:4.3vmin;line-height:1.45;
+  padding:1.2vmin 0;text-align:center;color:rgba(255,240,250,.42);transition:color .4s,opacity .4s,font-size .35s;
+  text-shadow:0 .3vmin .8vmin rgba(0,0,0,.6)}
+.line.past{opacity:.3}
+.line.next{color:rgba(255,248,240,.88)}
+.line.active{font-size:6.4vmin;font-weight:800;color:transparent;text-shadow:none;
+  background:linear-gradient(90deg,var(--h1) 0,var(--h2) calc(var(--p,0%)*.6),var(--h3) var(--p,0%),#ffffff var(--p,0%),#ffffff 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 1.2vmin var(--glow)) drop-shadow(0 .4vmin .3vmin rgba(40,0,40,.9))}
+.line.gap{font-size:3.2vmin;letter-spacing:2vmin;color:rgba(255,210,63,.6)}
+.line.gap.active{font-size:4.5vmin;color:var(--gold);background:none;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.8vmin)}}
+#countdown{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:6;font:800 9vmin Poppins;color:var(--gold);
+  text-shadow:0 0 3vmin var(--pink);opacity:0;transition:opacity .3s;pointer-events:none}
+#bar{position:fixed;left:0;bottom:0;height:.6vmin;width:0;z-index:6;background:linear-gradient(90deg,var(--teal),var(--gold),var(--saffron),var(--pink));box-shadow:0 0 2vmin var(--pink)}
+/* ===== controls ===== */
+#ui{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;
+  background:rgba(25,0,35,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,46,147,.35);padding:10px 12px;border-radius:16px;max-width:96vw;transition:opacity .3s}
+#ui.hide{opacity:0;pointer-events:none}
+button,label.btn{font:600 13px Poppins,sans-serif;color:#2a0020;background:linear-gradient(180deg,#ffe066,#ff9a1f);border:0;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+button.ghost,label.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+input[type=file]{display:none}
+#time{font:600 13px ui-monospace,monospace;color:#ffd9ef;min-width:92px;text-align:center}
+#seek{width:170px;accent-color:var(--pink)}
+.fadeCtl{font:500 12px Poppins;color:#ffd9ef;display:flex;align-items:center;gap:6px}
+.fadeCtl input{width:80px;accent-color:var(--gold)}
+#editor{position:fixed;inset:0;z-index:20;background:rgba(15,0,20,.9);display:none;align-items:center;justify-content:center;padding:20px}
+#editor.open{display:flex}
+#editor .box{width:min(860px,100%);background:#22072c;border:1px solid rgba(255,46,147,.35);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;max-height:94vh}
+#editor h2{font-family:Pacifico,cursive;font-weight:400;color:var(--gold);font-size:26px}
+#editor p{font-size:13px;color:#f0d5e6;line-height:1.55}
+#editor code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px}
+#editor input[type=text]{flex:1;min-width:200px;background:#12001a;color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px;font:14px Poppins,Hind}
+textarea{width:100%;min-height:280px;flex:1;background:#12001a;color:var(--ink);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px;font:14px/1.6 ui-monospace,Hind,'Noto Sans Devanagari',monospace;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row label{font-size:13px;color:#f0d5e6}
+.row input[type=number]{width:70px;background:#12001a;color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px}
+#syncHint{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:11;background:var(--pink);color:#fff;font:600 13px Poppins;padding:8px 14px;border-radius:20px;display:none}
+
+#imgbg{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .8s}
+body.hasimg #imgbg{opacity:1} body.hasimg #grad,body.hasimg .mandala,body.hasimg #sun,body.hasimg #grid{opacity:0!important}
+#sun{position:absolute;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax;opacity:0;transition:opacity 1s;mix-blend-mode:screen;
+  background:repeating-conic-gradient(from 0deg,var(--be1) 0 6deg,transparent 6deg 15deg);animation:spin 120s linear infinite;
+  -webkit-mask-image:radial-gradient(circle,#000 0,#000 10%,transparent 45%);mask-image:radial-gradient(circle,#000 0,#000 10%,transparent 45%)}
+#grid{position:absolute;left:-50%;right:-50%;bottom:0;height:48vh;opacity:0;transition:opacity 1s;transform:perspective(40vh) rotateX(60deg);transform-origin:50% 100%;
+  background-image:linear-gradient(var(--c2) 2px,transparent 2px),linear-gradient(90deg,var(--c1) 2px,transparent 2px);background-size:8vh 8vh;
+  animation:gridmove 2s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%);filter:drop-shadow(0 0 6px var(--c1))}
+@keyframes gridmove{to{background-position:0 8vh}}
+.mandala,#toran,.beam{transition:opacity 1s}
+#brand .tag{font:600 3vmin Poppins,Hind;color:var(--h1);margin-top:1.2vmin;letter-spacing:.2vmin;text-shadow:0 0 1.5vmin var(--glow);min-height:1em}
+select{font:600 13px Poppins,Hind,sans-serif;background:rgba(255,255,255,.1);color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:7px 8px}
+select option{background:#22072c}
+
+#ver{position:fixed;left:6px;bottom:3px;z-index:9;font:500 9px/1 ui-monospace,monospace;color:#fff;opacity:.4;pointer-events:none;letter-spacing:.3px}
+
+.line.cue{font-size:3.2vmin;color:var(--h1);opacity:.75;letter-spacing:.2vmin}
+.line.cue.active{font-size:4.6vmin;color:var(--h1);opacity:1;background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:bob 1.1s ease-in-out infinite;filter:drop-shadow(0 0 1.4vmin var(--glow))}
+.lbox .line.cue{font-size:2.6vmin}.lbox .line.cue.active{font-size:3.8vmin}
+
+.line .ico{-webkit-text-fill-color:initial;color:#fff;margin-right:.15em}
+.line.active .ico{-webkit-text-fill-color:#fff;color:#fff}
+
+/* play mode: only playback controls */
+body.playing #ui .setup{display:none!important}
+body.playing #ui{padding:8px 12px;gap:10px}
+body.playing.idle #ui{opacity:0;pointer-events:none}
+body.playing.idle{cursor:none}
+</style>
+</head>
+<body class="intro">
+<div id="bg">
+  <div id="grad"></div><div id="imgbg"></div><div id="sun"></div><div id="grid"></div>
+  <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+  <svg class="mandala" id="m1" viewBox="-100 -100 200 200"></svg>
+  <svg class="mandala" id="m2" viewBox="-100 -100 200 200"></svg>
+  <svg class="mandala" id="m3" viewBox="-100 -100 200 200"></svg>
+  <canvas id="fx"></canvas>
+  <svg id="toran" viewBox="0 0 1000 60" preserveAspectRatio="none"></svg>
+  <div id="veil"></div>
+</div>
+
+<div id="brand">
+  <div class="hi" id="hiTitle">बॉलीवुड कराओके</div>
+  <div class="en" id="enTitle">Bollywood Karaoke Night</div>
+  <div class="tag" id="tagLine"></div>
+  <div class="song" id="songLabel"></div>
+  <div class="hint">🎵 Load a track · ✎ add lyrics · ▶ sing!</div>
+</div>
+
+<div id="lyrics"><div id="track"></div></div>
+<div id="countdown"></div>
+<div id="bar"></div>
+<div id="syncHint">SYNC MODE — press <b>Space</b> at the start of each line · <b>Esc</b> to stop</div>
+
+<div id="ver">Bollywood कराओके · Single · v1.3 · 2026-11-28</div>
+<div id="ui">
+  <label class="btn">🎵 Load track<input type="file" id="audioFile" accept="audio/*,video/*"></label>
+  <button id="play">▶ Play</button>
+  <button class="ghost" id="back">⟲ 5s</button>
+  <input type="range" id="seek" min="0" max="1000" value="0">
+  <span id="time">0:00 / 0:00</span>
+  <button class="ghost" id="edit">✎ Lyrics</button>
+  <button class="ghost" id="sync">⏱ Tap-sync</button>
+  <select id="theme" title="Party theme (T)"></select>
+  <label class="ghost btn">🖼 Image<input type="file" id="imgFile" accept="image/*"></label>
+  <button class="ghost" id="imgClear" title="Remove background image">✕</button>
+  <span class="fadeCtl">Background fade <input type="range" id="fade" min="0" max="90" value="55"></span>
+  <button class="ghost" id="fs">⛶ Full screen</button>
+</div>
+
+<div id="editor"><div class="box">
+  <h2>Song &amp; lyrics</h2>
+  <div class="row"><input type="text" id="hdrHi" placeholder="Heading (Hindi) — e.g. बॉलीवुड कराओके"><input type="text" id="hdrEn" placeholder="Heading (English) — e.g. Bollywood Karaoke Night"><input type="text" id="hdrTag" placeholder="Tagline — leave blank for the theme's own"></div>
+  <div class="row"><input type="text" id="songTitle" placeholder="Song title (optional)"><input type="text" id="songArtist" placeholder="Film / singer (optional)"></div>
+  <p>Paste the lyrics, one line per row (Hindi or English). Timed <code>.lrc</code> lines like <code>[00:12.50] line</code> scroll on their own; <code>[ti:]</code> and <code>[ar:]</code> tags fill in the title.
+  Untimed lines: use <b>⏱ Tap-sync</b> while the song plays, or they'll be spread evenly. An empty line shows as a music break.</p>
+  <textarea id="lyricText" spellcheck="false"></textarea>
+  <div class="row">
+    <label class="ghost btn" style="padding:7px 11px">📄 Open .lrc / .txt<input type="file" id="lrcFile" accept=".lrc,.txt,text/plain"></label>
+    <button class="ghost" id="exportLrc">⬇ Save as .lrc</button>
+    <label>Lead-in for untimed lines (s) <input type="number" id="leadIn" value="15" min="0"></label>
+    <span style="flex:1"></span>
+    <button class="ghost" id="cancel">Cancel</button>
+    <button id="apply">Apply</button>
+  </div>
+</div></div>
+
+<audio id="audio" preload="auto"></audio>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* ---------- themes ---------- */
+const THEMES={
+ classic:{name:'🎬 Classic Bollywood',c:['#ff2e93','#ff8c1a','#8a2be2','#00b3a4'],d:['#3a0050','#7a0a4a','#2a0a5e'],be:['rgba(255,230,160,.35)','rgba(255,80,180,.35)','rgba(80,230,255,.3)'],
+   decor:'mandala',mand:['#ffd23f','#ff2e93','#ff8c1a','#00e0c6','#ffd23f'],toran:1,lights:['#ff8c1a','#ffd23f','#ff2e93','#00e0c6'],
+   fx:{bokeh:30,petal:22,spark:18},pal:['255,210,63','255,46,147','255,140,26','0,224,198','190,120,255'],h:['#fff36b','#ffb000','#ff2e93'],glow:'rgba(255,46,147,.7)',tag:''},
+ diwali:{name:'🪔 Diwali',c:['#ff9a1f','#ffcf40','#b3261e','#ff6a00'],d:['#14052e','#3a0a1a','#0a0a2e'],be:['rgba(255,210,120,.35)','rgba(255,150,40,.3)','rgba(255,230,160,.3)'],
+   decor:'mandala',mand:['#ffd23f','#ff9a1f','#ffcf40','#ff6a00','#ffe9a0'],toran:1,lights:['#ffcf40','#ff9a1f','#fff3b0'],
+   fx:{ember:45,firework:1,spark:18,bokeh:12},pal:['255,190,60','255,140,30','255,220,120','255,100,40'],h:['#fff3b0','#ffcf40','#ff6a00'],glow:'rgba(255,150,30,.8)',tag:'✦ दिवाली स्पेशल · Diwali Special ✦'},
+ holi:{name:'🎨 Holi',c:['#ff2e93','#2ee86b','#ffe600','#2e9bff'],d:['#7b1fa2','#c2185b','#00897b'],be:['rgba(255,255,255,.25)','rgba(255,230,0,.3)','rgba(46,232,107,.3)'],
+   decor:'mandala',mand:['#ffe600','#2ee86b','#ff2e93','#2e9bff','#ff8c1a'],toran:0,lights:[],
+   fx:{powder:1,bokeh:14,spark:12},pal:['255,46,147','46,232,107','255,230,0','46,155,255','255,140,26','170,60,255'],h:['#fff36b','#2ee86b','#ff2e93'],glow:'rgba(46,232,107,.6)',tag:'✦ होली है! · Holi Hai ✦'},
+ retro:{name:'🕺 Retro 70s',c:['#ff7a00','#ffc400','#e0115f','#00a6a6'],d:['#3b1a0a','#6a2400','#1a0f2e'],be:['rgba(255,196,0,.28)','rgba(224,17,95,.3)','rgba(0,166,166,.3)'],
+   decor:'sunburst',mand:['#ffc400','#ff7a00','#e0115f','#00a6a6','#ffc400'],toran:0,lights:[],
+   fx:{spark:30,bokeh:24},pal:['255,196,0','255,122,0','224,17,95','0,166,166'],h:['#ffe066','#ff7a00','#e0115f'],glow:'rgba(255,122,0,.7)',tag:'✦ पुराने गाने · Retro Classics ✦'},
+ sangeet:{name:'💍 Sangeet / Wedding',c:['#b0002a','#ffb300','#7a0019','#ff6f00'],d:['#3a0010','#5c0a1e','#2a0018'],be:['rgba(255,210,120,.3)','rgba(255,120,80,.25)','rgba(255,220,150,.3)'],
+   decor:'mandala',mand:['#ffd23f','#ffb300','#ff6f00','#ffe9a0','#ffd23f'],toran:1,lights:['#ff8c00','#ffd000','#ff6f00'],
+   fx:{petal:42,bokeh:16,spark:14},pal:['255,140,0','255,200,0','255,100,0','220,20,60'],h:['#fff3b0','#ffb300','#ff4d6d'],glow:'rgba(255,179,0,.7)',tag:'✦ संगीत की रात · Sangeet Night ✦'},
+ monsoon:{name:'🌧 Monsoon Romance',c:['#0077b6','#00b4d8','#5a189a','#48cae4'],d:['#03102a','#0a2a4a','#120a3a'],be:['rgba(150,220,255,.18)','rgba(200,150,255,.18)','rgba(120,240,255,.18)'],
+   decor:'none',mand:[],toran:0,lights:[],fx:{rain:140,bokeh:26},pal:['72,202,228','199,125,255','144,224,239','255,255,255'],h:['#e0fbff','#48cae4','#c77dff'],glow:'rgba(72,202,228,.7)',tag:'✦ बारिश के गाने · Monsoon Melodies ✦'},
+ neon:{name:'💜 Neon Club',c:['#ff00e5','#00f0ff','#7b00ff','#ff2e63'],d:['#05000f','#120024','#000a1a'],be:['rgba(0,240,255,.35)','rgba(255,0,229,.35)','rgba(123,0,255,.35)'],
+   decor:'grid',mand:[],toran:0,lights:[],fx:{spark:24,bokeh:22},pal:['255,0,229','0,240,255','123,0,255'],h:['#ffffff','#00f0ff','#ff00e5'],glow:'rgba(0,240,255,.8)',tag:'✦ Bollywood Club Night ✦'},
+ garba:{name:'🥁 Navratri / Garba',c:['#e60026','#ff8c00','#00a651','#ffd000'],d:['#4a0010','#6a1a00','#003a20'],be:['rgba(255,208,0,.3)','rgba(230,0,38,.3)','rgba(0,166,81,.3)'],
+   decor:'mandala',mand:['#ffd000','#e60026','#00a651','#ff8c00','#ff4fd8'],toran:1,lights:['#e60026','#ffd000','#00a651','#ff8c00'],
+   fx:{confetti:60,spark:15,bokeh:10},pal:['230,0,38','255,140,0','0,166,81','255,208,0','255,79,216'],h:['#fff36b','#ff8c00','#e60026'],glow:'rgba(255,140,0,.7)',tag:'✦ गरबा नाइट · Garba Night ✦'},
+ newyear:{name:'🎆 New Year',c:['#ffd700','#4361ee','#7209b7','#f72585'],d:['#020024','#090979','#1a0033'],be:['rgba(255,215,0,.25)','rgba(67,97,238,.3)','rgba(247,37,133,.25)'],
+   decor:'none',mand:[],toran:0,lights:[],fx:{firework:1,confetti:45,spark:22},pal:['255,215,0','67,97,238','247,37,133','255,255,255','114,9,183'],h:['#fff7c2','#ffd700','#f72585'],glow:'rgba(255,215,0,.7)',tag:'✦ नया साल मुबारक · Happy New Year ✦'}
+};
+let TH=THEMES.classic;
+function mandala(svg,cols){let h='';const rings=[[18,8,12],[34,12,16],[52,16,18],[70,24,16],[88,32,12]];
+  rings.forEach(([r,n,len],ri)=>{const c=cols[ri%cols.length];
+    for(let i=0;i<n;i++){h+=`<g transform="rotate(${360/n*i})"><path d="M0,${-r+len} C${len*.55},${-r+len*.4} ${len*.35},${-r-len*.25} 0,${-r-len*.55} C${-len*.35},${-r-len*.25} ${-len*.55},${-r+len*.4} 0,${-r+len}Z" fill="none" stroke="${c}" stroke-width="1.1"/><circle cx="0" cy="${-r-len*.75}" r="${ri%2?1.4:1}" fill="${c}"/></g>`}
+    h+=`<circle r="${r+len*.05}" fill="none" stroke="${c}" stroke-width=".5" stroke-dasharray="1.5 2.5" opacity=".8"/>`});
+  h+=`<circle r="7" fill="none" stroke="#fff3b0" stroke-width="1.2"/><circle r="2.5" fill="#fff3b0"/>`;svg.innerHTML=h}
+function toran(cols){let h=`<path d="M0,6 Q500,26 1000,6" stroke="#ffd23f" stroke-width="2" fill="none"/>`;
+  for(let i=0;i<=40;i++){const x=i*25,y=6+20*(1-Math.pow((x-500)/500,2)),c=cols[i%cols.length];
+    h+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+10}" stroke="#ffd23f" stroke-width="1"/><ellipse cx="${x}" cy="${y+16}" rx="5" ry="7" fill="${c}"/><ellipse cx="${x}" cy="${y+16}" rx="2.2" ry="3.5" fill="#fff3b0" opacity=".6"/>`}
+  $('#toran').innerHTML=h}
+/* ---------- particles ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[],bursts=[],clouds=[],lastBurst=0,lastCloud=0;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
+const rnd=Math.random;
+function makeParticles(){P=[];bursts=[];clouds=[];const pal=TH.pal;let n=0;
+  for(const [k,cnt] of Object.entries(TH.fx)){if(k==='firework'||k==='powder')continue;
+    for(let i=0;i<cnt;i++,n++)P.push({k,x:rnd(),y:rnd(),r:rnd(),v:.2+rnd(),c:pal[n%pal.length],a:rnd()*6.28,s:rnd()*6.28})}}
+function draw(t){const W=cv.width,H=cv.height,u=Math.min(W,H)/100;cx.clearRect(0,0,W,H);
+  for(const p of P){
+    if(p.k==='bokeh'){p.y-=.00012*p.v;if(p.y<-.1)p.y=1.1;const R=(2+p.r*7)*u,X=(p.x+Math.sin(t/4000+p.s)*.02)*W,Y=p.y*H;
+      const g=cx.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,`rgba(${p.c},.35)`);g.addColorStop(.7,`rgba(${p.c},.12)`);g.addColorStop(1,`rgba(${p.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R,0,7);cx.fill()}
+    else if(p.k==='petal'){p.y+=.0006*p.v;p.a+=.02*p.v;if(p.y>1.05){p.y=-.05;p.x=rnd()}
+      const X=(p.x+Math.sin(t/1500+p.s)*.03)*W,Y=p.y*H,R=(.6+p.r*.8)*u;cx.save();cx.translate(X,Y);cx.rotate(p.a);cx.scale(1,Math.abs(Math.cos(p.a*.7))+.3);
+      cx.fillStyle=`rgba(${p.c},.85)`;cx.beginPath();cx.ellipse(0,0,R,R*.55,0,0,7);cx.fill();cx.restore()}
+    else if(p.k==='spark'){const tw=(Math.sin(t/400+p.s*5)+1)/2,X=p.x*W,Y=p.y*H,R=(.3+tw*.9)*u;
+      cx.strokeStyle=`rgba(255,250,220,${tw*.9})`;cx.lineWidth=u*.15;cx.beginPath();cx.moveTo(X-R,Y);cx.lineTo(X+R,Y);cx.moveTo(X,Y-R);cx.lineTo(X,Y+R);cx.stroke();if(tw<.02){p.x=rnd();p.y=rnd()}}
+    else if(p.k==='ember'){p.y-=.0009*p.v;if(p.y<-.05){p.y=1.05;p.x=rnd()}const fl=.5+.5*Math.sin(t/150+p.s*9),X=(p.x+Math.sin(t/900+p.s)*.015)*W,Y=p.y*H,R=(.25+p.r*.5)*u;
+      const g=cx.createRadialGradient(X,Y,0,X,Y,R*4);g.addColorStop(0,`rgba(255,240,180,${.9*fl})`);g.addColorStop(.3,`rgba(${p.c},${.6*fl})`);g.addColorStop(1,`rgba(${p.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R*4,0,7);cx.fill()}
+    else if(p.k==='rain'){p.y+=.012*p.v;if(p.y>1.05){p.y=-.1;p.x=rnd()*1.2-.1}const X=p.x*W+p.y*H*.15,Y=p.y*H,L=(2+p.r*4)*u;
+      cx.strokeStyle=`rgba(190,230,255,${.15+p.r*.35})`;cx.lineWidth=u*.12;cx.beginPath();cx.moveTo(X,Y);cx.lineTo(X+L*.15,Y+L);cx.stroke()}
+    else if(p.k==='confetti'){p.y+=.0012*p.v;p.a+=.06*p.v;if(p.y>1.05){p.y=-.05;p.x=rnd()}const X=(p.x+Math.sin(t/1200+p.s)*.02)*W,Y=p.y*H,R=(.5+p.r*.6)*u;
+      cx.save();cx.translate(X,Y);cx.rotate(p.a);cx.scale(Math.cos(p.a*1.3),1);cx.fillStyle=`rgba(${p.c},.95)`;cx.fillRect(-R,-R*.45,R*2,R*.9);cx.restore()}
+  }
+  if(TH.fx.firework){if(t-lastBurst>1100+rnd()*900){lastBurst=t;const c=TH.pal[(rnd()*TH.pal.length)|0],bx=.15+rnd()*.7,by=.12+rnd()*.35,n=50;
+      for(let i=0;i<n;i++){const a=6.283*i/n,sp=.004+rnd()*.003;bursts.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c})}}
+    for(const b of bursts){b.x+=b.vx;b.y+=b.vy*(W/H);b.vy+=.00006;b.vx*=.985;b.vy*=.985;b.life-=.011;
+      cx.fillStyle=`rgba(${b.c},${Math.max(0,b.life)})`;cx.beginPath();cx.arc(b.x*W,b.y*H,u*.35*(.4+b.life),0,7);cx.fill()}
+    bursts=bursts.filter(b=>b.life>0)}
+  if(TH.fx.powder){if(t-lastCloud>700){lastCloud=t;clouds.push({x:rnd(),y:rnd(),r:0,max:12+rnd()*22,life:1,c:TH.pal[(rnd()*TH.pal.length)|0]})}
+    for(const c of clouds){c.r+=(c.max-c.r)*.02;c.life-=.004;const X=c.x*W,Y=c.y*H,R=c.r*u;
+      const g=cx.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,`rgba(${c.c},${.55*c.life})`);g.addColorStop(.6,`rgba(${c.c},${.25*c.life})`);g.addColorStop(1,`rgba(${c.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R,0,7);cx.fill()}
+    clouds=clouds.filter(c=>c.life>0)}
+  requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+function applyTheme(key){TH=THEMES[key]||THEMES.classic;const r=document.documentElement.style;
+  TH.c.forEach((v,i)=>r.setProperty('--c'+(i+1),v));TH.d.forEach((v,i)=>r.setProperty('--d'+(i+1),v));TH.be.forEach((v,i)=>r.setProperty('--be'+(i+1),v));
+  TH.h.forEach((v,i)=>r.setProperty('--h'+(i+1),v));r.setProperty('--glow',TH.glow);
+  const md=TH.decor==='mandala';['#m1','#m2','#m3'].forEach(id=>{const e=$(id);if(md)mandala(e,TH.mand);e.style.opacity=md?'':0});
+  $('#sun').style.opacity=TH.decor==='sunburst'?.6:0;$('#grid').style.opacity=TH.decor==='grid'?.9:0;
+  $('#toran').style.opacity=TH.toran?1:0;if(TH.toran)toran(TH.lights);
+  makeParticles();$('#theme').value=key;store.set('bk_theme',key);setHeader()}
+function setHeader(){$('#hiTitle').textContent=$('#hdrHi').value||'बॉलीवुड कराओके';$('#enTitle').textContent=$('#hdrEn').value||'Bollywood Karaoke Night';$('#tagLine').textContent=$('#hdrTag').value||TH.tag}
+$('#theme').innerHTML=Object.entries(THEMES).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
+$('#theme').onchange=e=>applyTheme(e.target.value);
+function setImg(url){$('#imgbg').style.backgroundImage=url?`url("${url}")`:'';document.body.classList.toggle('hasimg',!!url)}
+$('#imgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{setImg(rd.result);store.set('bk_img',rd.result)};rd.readAsDataURL(f)};
+$('#imgClear').onclick=()=>{setImg('');store.del('bk_img')};
+['hdrHi','hdrEn','hdrTag'].forEach(id=>{$('#'+id).value=store.get('bk_'+id)||'';$('#'+id).oninput=e=>{store.set('bk_'+id,e.target.value);setHeader()}});
+document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;if(/^t$/i.test(e.key)){const ks=Object.keys(THEMES);applyTheme(ks[(ks.indexOf($('#theme').value)+1)%ks.length])}});
+const qs=new URLSearchParams(location.search);
+applyTheme(qs.get('theme')||store.get('bk_theme')||'classic');setImg(store.get('bk_img')||'');
+
+/* ---------- karaoke engine ---------- */
+const CUE=/^\s*(?:🎵|🎶|♪|♫|🎸|🥁|🎻|🎺|🎹|🎷|🪘|💃|🕺|✨|👏|🌟|⭐|🎬)/u,isCue=s=>!!s&&CUE.test(s);
+const ICO=/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D|\p{Emoji_Modifier})+\s*)/u;function fillLine(d,txt){const m=(!isCue(txt))&&txt.match(ICO);if(m){const s=document.createElement('span');s.className='ico';s.textContent=m[1];d.appendChild(s);d.appendChild(document.createTextNode(txt.slice(m[1].length)))}else d.textContent=txt}
+
+const audio=$('#audio'),track=$('#track'),lyricsBox=$('#lyrics');
+const SAMPLE=`[00:00.00]
+[00:04.00] Load your karaoke track with 🎵
+[00:08.00] Tap ✎ Lyrics and paste the words — हिंदी भी चलेगी
+[00:13.00] Timed .lrc lines scroll on their own
+[00:17.00] Untimed lines? Use ⏱ Tap-sync
+[00:21.00] Pick a party theme 🎉 · H hides controls · F full screen
+[00:26.00] ♪ Sing along! ♪`;
+let lines=[],cur=-2,lastY=null,meta={ti:'',ar:''};
+
+function parse(text){
+  const out=[],rx=/\[(\d+):(\d+(?:\.\d+)?)\]/g;meta={ti:'',ar:''};
+  text.replace(/\r/g,'').split('\n').forEach(raw=>{
+    if(/^\s*#/.test(raw))return;const tag=raw.match(/^\[(ti|ar|al|by|offset|length):(.*)\]\s*$/i);if(tag){if(/ti|ar/i.test(tag[1]))meta[tag[1].toLowerCase()]=tag[2].trim();return}
+    const times=[...raw.matchAll(rx)].map(m=>+m[1]*60+ +m[2]);let txt=raw.replace(rx,'').trim();if(/^\.{3,}$/.test(txt))txt='';
+    if(times.length)times.forEach(t=>out.push({t,txt}));else if(raw.trim()||out.length)out.push({t:null,txt});
+  });
+  if(out.some(l=>l.t!=null))return out.filter(l=>l.t!=null).sort((a,b)=>a.t-b.t);
+  while(out.length&&!out[out.length-1].txt)out.pop();
+  const lead=+$('#leadIn').value||0,dur=(isFinite(audio.duration)&&audio.duration)||out.length*4+lead,step=Math.max(2,(dur-lead-5)/Math.max(1,out.length));
+  out.forEach((l,i)=>l.t=lead+i*step);out.untimed=true;return out}
+function setLabel(){const t=$('#songTitle').value||meta.ti,a=$('#songArtist').value||meta.ar;$('#songLabel').textContent=[t,a].filter(Boolean).join('  ·  ')}
+function render(){track.innerHTML='';lines.forEach(l=>{const d=document.createElement('div');d.className='line'+(l.txt?(isCue(l.txt)?' cue':''):' gap');(l.txt?fillLine(d,l.txt):d.textContent='♪ ♪ ♪');track.appendChild(d)});cur=-2;lastY=null}
+function load(text){store.set('bk_lyrics',text);$('#lyricText').value=text;lines=parse(text);setLabel();render()}
+const fmt=s=>{s=Math.max(0,s|0);return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+let seeking=false;
+function tick(){
+  const t=audio.currentTime,d=audio.duration||0;
+  document.body.classList.toggle('intro',(t<.05&&audio.paused)||!audio.src);
+  let i=-1;for(let k=0;k<lines.length;k++){if(lines[k].t<=t+.05)i=k;else break}
+  const els=track.children;
+  if(i!==cur){cur=i;[...els].forEach((e,k)=>{e.classList.toggle('active',k===i);e.classList.toggle('past',k<i);e.classList.toggle('next',k===i+1);if(k!==i)e.style.removeProperty('--p')})}
+  const target=els[Math.max(0,i)];
+  if(target){const y=Math.round(target.offsetTop+target.offsetHeight/2-lyricsBox.clientHeight*.45);if(y!==lastY){lastY=y;track.style.transform=`translateY(${-y}px)`}}
+  if(i>=0&&els[i]){const s=lines[i].t,e=lines[i+1]?lines[i+1].t:(d||s+4);els[i].style.setProperty('--p',Math.min(100,Math.max(0,(t-s)/Math.max(.5,(e-s)*.88)*100)).toFixed(1)+'%')}
+  const nx=lines[i+1],cd=$('#countdown'),left=nx?nx.t-t:0,show=nx&&nx.txt&&!isCue(nx.txt)&&left>0&&left<3.2&&(i<0||!lines[i].txt||isCue(lines[i].txt))&&!audio.paused;
+  cd.style.opacity=show?1:0;if(show)cd.textContent=Math.ceil(left);
+  $('#bar').style.width=d?(t/d*100)+'%':'0';$('#time').textContent=fmt(t)+' / '+fmt(d);if(!seeking&&d)$('#seek').value=t/d*1000;
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+$('#audioFile').onchange=e=>{const f=e.target.files[0];if(!f)return;audio.src=URL.createObjectURL(f);
+  if(!$('#songTitle').value&&!meta.ti){$('#songTitle').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');setLabel()}
+  audio.onloadedmetadata=()=>{if(lines.untimed)load($('#lyricText').value)}};
+$('#play').onclick=()=>{if(!audio.src){$('#audioFile').click();return}audio.paused?audio.play():audio.pause()};
+audio.onplay=()=>$('#play').textContent='❚❚ Pause';audio.onpause=()=>$('#play').textContent='▶ Play';
+$('#back').onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-5);
+$('#seek').oninput=e=>{seeking=true;if(audio.duration)audio.currentTime=e.target.value/1000*audio.duration};$('#seek').onchange=()=>seeking=false;
+$('#fade').oninput=e=>{document.documentElement.style.setProperty('--fade',e.target.value/100);store.set('bk_fade',e.target.value)};
+$('#fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+$('#edit').onclick=()=>$('#editor').classList.add('open');$('#cancel').onclick=()=>$('#editor').classList.remove('open');
+$('#apply').onclick=()=>{store.set('bk_title',$('#songTitle').value);store.set('bk_artist',$('#songArtist').value);load($('#lyricText').value);$('#editor').classList.remove('open')};
+$('#lrcFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>$('#lyricText').value=t)};
+function toLrc(){const hd=[];const t=$('#songTitle').value||meta.ti,a=$('#songArtist').value||meta.ar;if(t)hd.push(`[ti:${t}]`);if(a)hd.push(`[ar:${a}]`);
+  return hd.concat(lines.map(l=>{const m=l.t/60|0,s=(l.t%60).toFixed(2).padStart(5,'0');return`[${String(m).padStart(2,'0')}:${s}] ${l.txt}`})).join('\n')}
+$('#exportLrc').onclick=()=>{lines=parse($('#lyricText').value);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([toLrc()],{type:'text/plain;charset=utf-8'}));
+  a.download=(($('#songTitle').value||meta.ti||'karaoke').trim().replace(/[^\p{L}\p{N}]+/gu,'-')||'karaoke')+'.lrc';a.click()};
+let syncing=false,syncIdx=0;
+$('#sync').onclick=()=>{if(!audio.src){alert('Load your karaoke track first.');return}
+  const raw=$('#lyricText').value.replace(/\r/g,'').split('\n').filter(s=>!/^\[(ti|ar|al|by|offset|length):/i.test(s)&&!/^\s*#/.test(s)).map(s=>s.replace(/\[\d+:\d+(?:\.\d+)?\]/g,'').trim()).filter(Boolean);
+  if(!raw.length){alert('Paste lyrics in ✎ Lyrics first.');return}
+  lines=raw.map(txt=>({t:1e9,txt}));render();syncing=true;syncIdx=0;audio.currentTime=0;audio.play();$('#syncHint').style.display='block'};
+function endSync(){syncing=false;$('#syncHint').style.display='none';lines=lines.filter(l=>l.t<1e9);load(toLrc())}
+document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName))return;
+  if(syncing){if(e.code==='Space'){e.preventDefault();lines[syncIdx].t=audio.currentTime;syncIdx++;if(syncIdx>=lines.length)endSync()}if(e.key==='Escape')endSync();return}
+  if(e.code==='Space'){e.preventDefault();$('#play').click()}else if(/^h$/i.test(e.key))$('#ui').classList.toggle('hide');else if(/^f$/i.test(e.key))$('#fs').click();
+  else if(e.key==='ArrowLeft')audio.currentTime-=5;else if(e.key==='ArrowRight')audio.currentTime+=5});
+
+$('#songTitle').value=store.get('bk_title')||'';$('#songArtist').value=store.get('bk_artist')||'';
+const f0=store.get('bk_fade');if(f0){$('#fade').value=f0;document.documentElement.style.setProperty('--fade',f0/100)}
+load(store.get('bk_lyrics')||SAMPLE);
+
+/* ---------- play mode: hide setup controls while the track plays ---------- */
+['#edit','#sync','#theme','#imgClear','.fadeCtl'].forEach(s=>{const e=document.querySelector(s);if(e)e.classList.add('setup')});
+['#audioFile','#imgFile'].forEach(s=>{const e=document.querySelector(s);if(e&&e.parentElement)e.parentElement.classList.add('setup')});
+let idleT=0;
+function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>{if(!audio.paused&&!document.querySelector('#ui:hover'))document.body.classList.add('idle')},3000)}
+['mousemove','mousedown','touchstart','keydown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
+function playMode(){const on=!audio.paused;document.body.classList.toggle('playing',on);if(on)wake();else{document.body.classList.remove('idle');clearTimeout(idleT)}}
+audio.addEventListener('play',playMode);audio.addEventListener('pause',playMode);audio.addEventListener('ended',playMode);
+// block setup shortcuts (T = theme) while playing
+addEventListener('keydown',e=>{if(!audio.paused&&/^t$/i.test(e.key)&&!/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))e.stopImmediatePropagation()},true);
+</script>
+</body>
+</html>
